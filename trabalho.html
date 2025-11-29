@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Associação Hunter</title>
+    <link rel="icon" type="image/gif" href="images/associaçãohunterlogo.webp" sizes="16x16">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-image: url('images/associaçãohunter.webp');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+        }
+        .form-container {
+            background-color: rgba(0, 0, 0, 0.301);
+            padding: 2rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        #caixinhas {
+            color: white;
+        }
+        h2 {
+            color: white;
+        }
+        .form-check {
+            color: white;
+        }
+        .modal-content {
+            background-color: black;
+            color: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+        }
+        #resumodados {
+            list-style: none;
+        }
+    </style>
+</head>
+<body>
+    <main class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-md-10">
+                <div class="form-container">
+                    <h2 class="mb-4 text-center">Cadastre-se na Associação Hunter</h2>
+                    <form id="cadastro" class="row g-3 needs-validation" novalidate>
+                        <div class="form-floating">
+                            <input type="text" class="form-control" id="nome" placeholder="Digite seu nome" required>
+                            <label for="nome" class="ms-2">Nome do Caçador</label>
+                            <div class="invalid-feedback">Digite seu nome.</div>
+                        </div>
+                        <div class="form-floating">
+                            <input type="email" class="form-control" id="email" placeholder="seu@email.com" required>
+                            <label for="email" class="ms-2">Email do Caçador</label>
+                            <div class="invalid-feedback">Digite um email válido.</div>
+                        </div>
+                        <div class="col-md-6 form-floating">
+                            <input type="password" class="form-control" id="senha" placeholder="Digite sua senha" required>
+                            <label for="senha" class="ms-2">Senha</label>
+                            <div class="invalid-feedback">A senha é obrigatória.</div>
+                        </div>
+                        <div class="col-md-6 form-floating">
+                            <input type="password" class="form-control" id="confirmarsenha" placeholder="Confirme sua senha" required>
+                            <label for="confirmarsenha" class="ms-2">Confirmar Senha</label>
+                            <div class="invalid-feedback">As senhas não são iguais.</div>
+                        </div>
+                        <div class="form-floating">
+                            <input type="cell" class="form-control" id="celular" placeholder="(00) 90000-0000" required>
+                            <label for="celular" class="ms-2">Número do Besouro-Celular</label>
+                            <div class="invalid-feedback">Digite seu número.</div>
+                        </div>
+                        <div id="caixinhas">
+                            <p class="fw-bold">Quais missões gostaria de receber?</p>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="checkbox" id="guardacostasmissao" value="Guarda-Costas">
+                                <label class="form-check-label" for="guardacostasmissao">Guarda-Costas</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="checkbox" id="manejomissao" value="Manejo de Bestas">
+                                <label class="form-check-label" for="manejomissao">Manejo de Bestas</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="checkbox" id="cacamissao" value="Caça a Criminosos">
+                                <label class="form-check-label" for="cacamissao">Caça a Criminosos</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="checkbox" id="exploracaomissao" value="Exploração de Ruínas">
+                                <label class="form-check-label" for="exploracaomissao">Exploração de Ruínas</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="checkbox" id="coletamissao" value="Coleta de Ingredientes">
+                                <label class="form-check-label" for="coletamissao">Coleta de Ingredientes</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="checkbox" id="resgatemissao" value="Resgate">
+                                <label class="form-check-label" for="resgatemissao">Resgate</label>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="" id="termos" required>
+                                <label class="form-check-label" for="termos">Estou ciente dos riscos e isento a Associação Hunter de qualquer responsabilidade em caso de ferimentos graves ou morte durante as missões.</label>
+                                <div class="invalid-feedback">Você deve concordar antes de se cadastrar.</div>
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <button class="btn btn-light btn-lg" type="submit">Cadastrar</button>
+                        </div>
+                    </form>
+                    <div id="sucesso" class="alert alert-success mt-4 d-none" role="alert">
+                        <strong>Cadastro realizado com sucesso!</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <div class="modal fade" id="confirmacaomodal" tabindex="-1" aria-labelledby="confirmacaomodallabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fs-5" id="confirmacaomodallabel">Confirme seus Dados</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Por favor, revise suas informações antes de confirmar:</p>
+                    <ul id="resumodados"></ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-light" id="confirmarcadastro">Confirmar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        (function () {
+            const form = document.getElementById('cadastro');
+            const senha = document.getElementById('senha');
+            const confirmarsenha = document.getElementById('confirmarsenha');
+            const confirmacaomodal = new bootstrap.Modal(document.getElementById('confirmacaomodal'));
+            const resumodados = document.getElementById('resumodados');
+            const confirmarcadastro = document.getElementById('confirmarcadastro');
+            const sucesso = document.getElementById('sucesso');
+            confirmarsenha.addEventListener('input', function () {
+                if (senha.value !== confirmarsenha.value) {
+                    confirmarsenha.setCustomValidity('As senhas não são iguais.');
+                } else {
+                    confirmarsenha.setCustomValidity('');
+                }
+            });
+            form.addEventListener('submit', function (event) {
+                event.preventDefault();
+                event.stopPropagation();
+                if (form.checkValidity()) {
+                    const missoes = Array.from(form.querySelectorAll('input[type=checkbox]:checked:not(#termos)'))
+                                            .map(cb => cb.value)
+                                            .join(', ') || 'Nenhum';
+                    resumodados.innerHTML = `
+                        <li><strong>Nome do Caçador:</strong> ${form.nome.value}</li>
+                        <li><strong>Email do Caçador:</strong> ${form.email.value}</li>
+                        <li><strong>Número do Besouro-Celular:</strong> ${form.celular.value}</li>
+                        <li><strong>Missões Interessadas:</strong> ${missoes}</li>
+                    `;
+                    confirmacaomodal.show();
+                }
+                form.classList.add('was-validated');
+            }, false);
+            confirmarcadastro.addEventListener('click', function() {
+                confirmacaomodal.hide();
+                sucesso.classList.remove('d-none');
+                form.reset();
+                form.classList.remove('was-validated');
+            });
+        })();
+    </script>
+</body>
+</html>
